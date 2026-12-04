@@ -42,4 +42,23 @@ class ReservaTest {
                 exception.getMessage()
         );
     }
+
+    @Test
+    @DisplayName("RES-003 | Rechazar nombre de cliente inválido")
+    void shouldRejectInvalidClientName() {
+
+        Exception exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Reserva(
+                        "123",
+                        "Ana",
+                        LocalDate.now().plusDays(1)
+                )
+        );
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                exception.getMessage()
+        );
+    }
 }
