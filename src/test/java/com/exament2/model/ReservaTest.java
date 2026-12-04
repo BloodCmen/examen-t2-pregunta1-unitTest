@@ -1,8 +1,9 @@
+
 package com.exament2.model;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
-
+import org.junit.jupiter.api.function.Executable;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,14 +14,9 @@ class ReservaTest {
     @DisplayName("RES-001 | Rechazar reserva con campos vacíos")
     void shouldRejectEmptyFields() {
 
-        Exception exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Reserva("", "", null)
-        );
-
-        assertEquals(
+        assertReservationError(
                 "Debe ingresar los datos requeridos",
-                exception.getMessage()
+                () -> new Reserva("", "", null)
         );
     }
 
@@ -28,18 +24,13 @@ class ReservaTest {
     @DisplayName("RES-002 | Rechazar número de habitación inválido")
     void shouldRejectInvalidRoomNumber() {
 
-        Exception exception = assertThrows(
-                IllegalArgumentException.class,
+        assertReservationError(
+                "Ingrese una habitación valida",
                 () -> new Reserva(
                         "456",
                         "Carlos",
                         LocalDate.now().plusDays(1)
                 )
-        );
-
-        assertEquals(
-                "Ingrese una habitación valida",
-                exception.getMessage()
         );
     }
 
@@ -47,18 +38,13 @@ class ReservaTest {
     @DisplayName("RES-003 | Rechazar nombre de cliente inválido")
     void shouldRejectInvalidClientName() {
 
-        Exception exception = assertThrows(
-                IllegalArgumentException.class,
+        assertReservationError(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
                 () -> new Reserva(
                         "123",
                         "Ana",
                         LocalDate.now().plusDays(1)
                 )
-        );
-
-        assertEquals(
-                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
-                exception.getMessage()
         );
     }
 
@@ -66,18 +52,13 @@ class ReservaTest {
     @DisplayName("RES-004 | Rechazar fecha de reserva inválida")
     void shouldRejectInvalidReservationDate() {
 
-        Exception exception = assertThrows(
-                IllegalArgumentException.class,
+        assertReservationError(
+                "Debe ingresar una fecha valida",
                 () -> new Reserva(
                         "123",
                         "Carlos",
                         LocalDate.now()
                 )
-        );
-
-        assertEquals(
-                "Debe ingresar una fecha valida",
-                exception.getMessage()
         );
     }
 
@@ -85,17 +66,24 @@ class ReservaTest {
     @DisplayName("RES-005 | Crear reserva con datos válidos")
     void shouldCreateReservationWithValidData() {
 
-        Reserva reserva = new Reserva(
-                "123",
-                "Carlos",
-                LocalDate.now().plusDays(1)
+        LocalDate fecha = LocalDate.now().plusDays(1);
+
+        Reserva reserva = new Reserva("123", "Carlos", fecha);
+
+        assertAll(
+                () -> assertEquals("123", reserva.getNumeroHabitacion()),
+                () -> assertEquals("Carlos", reserva.getNombreCliente()),
+                () -> assertEquals(fecha, reserva.getFechaReserva())
+        );
+    }
+
+    private void assertReservationError(String mensaje, Executable accion) {
+
+        Exception exception = assertThrows(
+                IllegalArgumentException.class,
+                accion
         );
 
-        assertEquals("123", reserva.getNumeroHabitacion());
-        assertEquals("Carlos", reserva.getNombreCliente());
-        assertEquals(
-                LocalDate.now().plusDays(1),
-                reserva.getFechaReserva()
-        );
+        assertEquals(mensaje, exception.getMessage());
     }
 }
