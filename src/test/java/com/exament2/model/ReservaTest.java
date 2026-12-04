@@ -61,4 +61,23 @@ class ReservaTest {
                 exception.getMessage()
         );
     }
+
+    @Test
+    @DisplayName("RES-004 | Rechazar fecha de reserva inválida")
+    void shouldRejectInvalidReservationDate() {
+
+        Exception exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Reserva(
+                        "123",
+                        "Carlos",
+                        LocalDate.now()
+                )
+        );
+
+        assertEquals(
+                "Debe ingresar una fecha valida",
+                exception.getMessage()
+        );
+    }
 }
