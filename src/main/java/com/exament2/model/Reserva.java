@@ -28,6 +28,11 @@ public class Reserva {
                     "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
             );
         }
+        if (!fechaReserva.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar una fecha valida"
+            );
+        }
 
         this.numeroHabitacion = numeroHabitacion;
         this.nombreCliente = nombreCliente;
