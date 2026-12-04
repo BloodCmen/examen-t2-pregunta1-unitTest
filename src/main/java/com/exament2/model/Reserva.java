@@ -23,6 +23,12 @@ public class Reserva {
             );
         }
 
+        if (!nombreCliente.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]{4,}")) {
+            throw new IllegalArgumentException(
+                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
+            );
+        }
+
         this.numeroHabitacion = numeroHabitacion;
         this.nombreCliente = nombreCliente;
         this.fechaReserva = fechaReserva;
