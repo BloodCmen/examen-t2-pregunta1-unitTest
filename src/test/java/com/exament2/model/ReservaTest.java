@@ -80,4 +80,22 @@ class ReservaTest {
                 exception.getMessage()
         );
     }
+
+    @Test
+    @DisplayName("RES-005 | Crear reserva con datos válidos")
+    void shouldCreateReservationWithValidData() {
+
+        Reserva reserva = new Reserva(
+                "123",
+                "Carlos",
+                LocalDate.now().plusDays(1)
+        );
+
+        assertEquals("123", reserva.getNumeroHabitacion());
+        assertEquals("Carlos", reserva.getNombreCliente());
+        assertEquals(
+                LocalDate.now().plusDays(1),
+                reserva.getFechaReserva()
+        );
+    }
 }
